@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>范丞丞 - 6月16日专题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b500 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b500 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .cover.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-100%);
+        }
+
+        .cover-content {
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cover-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid rgba(255,255,255,0.6);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            }
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+            }
+        }
+
+        .cover h1 {
+            font-size: 64px;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            font-weight: 800;
+        }
+
+        .cover p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+        }
+
+        .cover-date {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 36px;
+            border-radius: 30px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .enter-btn {
+            position: relative;
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #c44569;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .enter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .enter-btn:hover::before {
+            left: 100%;
+        }
+
+        .enter-btn span {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .enter-btn i {
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 56px;
+            margin-bottom: 16px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 8px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 30px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .hero-image {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid rgba(255,255,255,0.5);
+            box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 35px 20px;
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 52px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.18);
+            transition: transform 0.4s, box-shadow 0.4s;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b9d, #f8b500);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .card-icon {
+            font-size: 52px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 14px;
+            color: #2d3748;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #718096;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .card ul li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: #4a5568;
+        }
+
+        .card ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #ff6b9d;
+        }
+
+        .timeline {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.18);
+            margin-bottom: 60px;
+        }
+
+        .timeline h2 {
+            font-size: 32px;
+            margin-bottom: 45px;
+            color: #2d3748;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 40px;
+            border-left: 3px solid #ff6b9d;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #ff6b9d, #f8b500);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 4px rgba(255,107,157,0.2);
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .timeline-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .timeline-desc {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .quotes {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .quotes blockquote {
+            font-size: 24px;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .quotes cite {
+            font-size: 16px;
+            opacity: 0.85;
+        }
+
+        .gallery {
+            margin-bottom: 60px;
+        }
+
+        .gallery h2 {
+            font-size: 32px;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 3/4;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item .gallery-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 1;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            animation: zoomIn 0.3s;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s;
+            z-index: 1;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .lightbox-nav.prev {
+            left: -70px;
+        }
+
+        .lightbox-nav.next {
+            right: -70px;
+        }
+
+        .lightbox-caption {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: white;
+            opacity: 0.85;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .cover h1 {
+                font-size: 48px;
+            }
+            
+            .cover-image {
+                width: 180px;
+                height: 180px;
+            }
+            
+            header h1 {
+                font-size: 40px;
+            }
+            
+            header p {
+                font-size: 16px;
+            }
+            
+            .hero-image img {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .timeline {
+                padding: 30px;
+            }
+            
+            .quotes {
+                padding: 30px;
+            }
+            
+            .quotes blockquote {
+                font-size: 20px;
+            }
+            
+            .enter-btn {
+                padding: 15px 40px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cover" id="cover">
+        <div class="cover-content">
+            <img src="https://img0.baidu.com/it/u=985182790,946678444&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=751" alt="范丞丞" class="cover-image">
+            <h1>范丞丞</h1>
+            <p>Fan Chengcheng</p>
+            <div class="cover-date">🎂 2000年6月16日 · 生日快乐</div>
+            <button class="enter-btn" onclick="enterPage()">
+                <span>进入主页 <i>→</i></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="container" id="main-content">
+        <header>
+            <h1>范丞丞</h1>
+            <p>Fan Chengcheng · 歌手 | 演员</p>
+            <p>NINE PERCENT · 乐华七子NEXT</p>
+            <div class="date-badge">🎂 2000年6月16日 · 生日快乐</div>
+        </header>
+
+        <div class="hero-image">
+            <img src="https://img0.baidu.com/it/u=985182790,946678444&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=751" alt="范丞丞">
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">26</div>
+                <div class="stat-label">年龄</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">183</div>
+                <div class="stat-label">身高 (cm)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label">出道年份</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10M+</div>
+                <div class="stat-label">粉丝数</div>
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">🎵</div>
+                <h3>音乐作品</h3>
+                <p>范丞丞在音乐领域展现了出色的创作和演唱能力</p>
+                <ul>
+                    <li>《I'm Here》</li>
+                    <li>《Dip Out》</li>
+                    <li>《Can't Slow Down》</li>
+                    <li>《困兽》</li>
+                    <li>《Rock With Me》</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎬</div>
+                <h3>影视作品</h3>
+                <p>从歌手转型演员，演技备受认可</p>
+                <ul>
+                    <li>《灵域》饰 秦烈</li>
+                    <li>《致命愿望》饰 裘文东</li>
+                    <li>《曾少年》饰 杨澄</li>
+                    <li>《人生路不熟》</li>
+                    <li>《飞驰人生2》</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎤</div>
+                <h3>综艺表现</h3>
+                <p>综艺感强，幽默风趣的性格圈粉无数</p>
+                <ul>
+                    <li>《偶像练习生》</li>
+                    <li>《青春环游记》</li>
+                    <li>《奔跑吧》</li>
+                    <li>《密室大逃脱》</li>
+                    <li>《做家务的男人》</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏆</div>
+                <h3>荣誉成就</h3>
+                <p>出道以来获得多项音乐和影视奖项</p>
+                <ul>
+                    <li>全球华语金曲奖</li>
+                    <li>亚洲音乐盛典</li>
+                    <li>微博之夜年度突破艺人</li>
+                    <li>时尚COSMO盛典年度人物</li>
+                    <li>中国电视金鹰奖提名</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌟</div>
+                <h3>个人特色</h3>
+                <p>独特的个人魅力和舞台表现力</p>
+                <ul>
+                    <li>台风稳健，舞台王者</li>
+                    <li>多才多艺，唱跳俱佳</li>
+                    <li>幽默风趣，综艺达人</li>
+                    <li>正能量偶像，热心公益</li>
+                    <li>不断突破，全能艺人</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">💝</div>
+                <h3>粉丝互动</h3>
+                <p>与粉丝保持良好互动，传递温暖</p>
+                <ul>
+                    <li>定期直播互动</li>
+                    <li>线下见面会</li>
+                    <li>生日会与粉丝共度</li>
+                    <li>公益活动粉丝参与</li>
+                    <li>社交媒体分享日常</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <h2>📅 演艺生涯时间线</h2>
+            <div class="timeline-item">
+                <div class="timeline-date">2018年1月</div>
+                <div class="timeline-title">参加《偶像练习生》</div>
+                <div class="timeline-desc">以乐华娱乐练习生身份参加选秀节目，凭借出色表现获得第三名出道。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2018年4月</div>
+                <div class="timeline-title">NINE PERCENT出道</div>
+                <div class="timeline-desc">作为NINE PERCENT成员正式出道，开启偶像生涯。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2018年6月</div>
+                <div class="timeline-title">乐华七子NEXT出道</div>
+                <div class="timeline-desc">随乐华七子NEXT发行首张专辑《THE FIRST》。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2020年</div>
+                <div class="timeline-title">首次主演电视剧</div>
+                <div class="timeline-desc">主演古装玄幻剧《灵域》，饰演男主角秦烈，正式转型演员。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2022年</div>
+                <div class="timeline-title">电影处女作</div>
+                <div class="timeline-desc">主演电影《人生路不熟》，进军大银幕。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2024年</div>
+                <div class="timeline-title">《飞驰人生2》热映</div>
+                <div class="timeline-desc">参演韩寒导演电影《飞驰人生2》，票房口碑双丰收。</div>
+            </div>
+        </div>
+
+        <div class="quotes">
+            <blockquote>"努力是最不值得炫耀的事情，因为那是应该做的。"</blockquote>
+            <cite>—— 范丞丞</cite>
+        </div>
+
+        <div class="gallery">
+            <h2>📷 精彩瞬间</h2>
+            <div class="gallery-grid" id="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(0)">
+                    <img src="https://img0.baidu.com/it/u=985182790,946678444&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=751" alt="范丞丞">
+                    <div class="gallery-caption">范丞丞</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(1)">
+                    <img src="https://img2.baidu.com/it/u=86257433,432036739&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=750" alt="范丞丞">
+                    <div class="gallery-caption">范丞丞</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(2)">
+                    <img src="https://img0.baidu.com/it/u=3436203213,400956937&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=750" alt="范丞丞">
+                    <div class="gallery-caption">范丞丞</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(3)">
+                    <img src="https://img2.baidu.com/it/u=4051903248,111287858&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=728" alt="范丞丞">
+                    <div class="gallery-caption">范丞丞</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(4)">
+                    <img src="https://img0.baidu.com/it/u=63252006,3644329234&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=891" alt="范丞丞">
+                    <div class="gallery-caption">范丞丞</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+            <div class="lightbox-content" onclick="event.stopPropagation()">
+                <button class="lightbox-close" onclick="closeLightbox()">×</button>
+                <button class="lightbox-nav prev" onclick="prevImage()">‹</button>
+                <button class="lightbox-nav next" onclick="nextImage()">›</button>
+                <img id="lightbox-img" src="" alt="">
+                <div class="lightbox-caption" id="lightbox-caption"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🎉 祝范丞丞6月16日生日快乐！</p>
+            <p style="margin-top: 8px;">© 2026 Fan Chengcheng Birthday Special</p>
+        </footer>
+    </div>
+
+    <script>
+        function enterPage() {
+            document.getElementById('cover').classList.add('hidden');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.id === 'cover') {
+                enterPage();
+            }
+        });
+
+        const images = [
+            { src: 'https://img0.baidu.com/it/u=985182790,946678444&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=751', caption: '范丞丞' },
+            { src: 'https://img2.baidu.com/it/u=86257433,432036739&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=750', caption: '范丞丞' },
+            { src: 'https://img0.baidu.com/it/u=3436203213,400956937&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=750', caption: '范丞丞' },
+            { src: 'https://img2.baidu.com/it/u=4051903248,111287858&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=728', caption: '范丞丞' },
+            { src: 'https://img0.baidu.com/it/u=63252006,3644329234&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=891', caption: '范丞丞' }
+        ];
+
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateLightbox();
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateLightbox();
+        }
+
+        function updateLightbox() {
+            document.getElementById('lightbox-img').src = images[currentIndex].src;
+            document.getElementById('lightbox-caption').textContent = images[currentIndex].caption;
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
